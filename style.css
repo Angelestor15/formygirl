@@ -1,0 +1,138 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+body {
+    background-color: #ffe6e9;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 800px;
+    text-align: center;
+}
+
+/* --- ÁRBOL --- */
+.contenedor-arbol {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    z-index: 1;
+    /* Animación suave de viento */
+    animation: viento 6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes viento {
+    0% { transform: translate(-50%, -50%) rotate(-1deg); }
+    100% { transform: translate(-50%, -50%) rotate(1deg); }
+}
+
+.svg-arbol {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+}
+
+.rama {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: crecerTronco 4s ease-out forwards;
+}
+
+@keyframes crecerTronco {
+    to { stroke-dashoffset: 0; }
+}
+
+/* --- LAS HOJAS (CORAZONES GENERADOS) --- */
+.hojas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Importante para poder seleccionar texto si es necesario */
+}
+
+.corazon {
+    position: absolute;
+    background-color: #ff4d6d;
+    transform: rotate(-45deg) scale(0);
+    opacity: 0;
+    animation: aparecer 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.corazon::before, .corazon::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.corazon::before { top: -50%; left: 0; }
+.corazon::after { left: 50%; top: 0; }
+
+@keyframes aparecer {
+    to { transform: rotate(-45deg) scale(1); opacity: 1; }
+}
+
+/* --- CARTA Y TEXTO --- */
+.contenedor-texto {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.9);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(217, 4, 41, 0.15);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-width: 400px;
+    z-index: 20;
+    animation: entradaCarta 2s ease-out forwards;
+    animation-delay: 10s; 
+}
+
+h1 { color: #d90429; font-size: 1.5rem; margin-bottom: 15px; }
+p { color: #555; line-height: 1.5; font-size: 1rem; }
+
+.firma {
+    font-family: 'Sacramento', cursive;
+    font-size: 2.2rem;
+    color: #ff4d6d;
+    margin: 20px 0;
+}
+
+.cursor { animation: parpadeo 1s infinite; }
+.contador-caja { border-top: 1px solid #ffd1d7; padding-top: 15px; margin-top: 20px; }
+.contador-caja p { font-weight: bold; color: #ff0a54; font-size: 0.9rem; }
+#reloj { font-size: 1.1rem; font-weight: bold; color: #d90429; }
+
+.mover-arbol {
+    transform: translate(-50%, -150%) scale(0.7) !important;
+    filter: blur(2px);
+    opacity: 0.7;
+    transition: all 1.5s ease;
+}
+
+@keyframes entradaCarta {
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes parpadeo { 50% { opacity: 0; } }
